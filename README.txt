@@ -1,1 +1,1 @@
-Open index.html in Chrome. Live previews use Bootstrap 5.3.3 CDN and require internet. Publish only the web-design-lab folder to a static host (GitHub Pages or similar). Do not publish Lecturer_Companion.html. No accounts, submissions or persistent quiz records. CI scope: 2.3.1–2.3.5; other chapters planned. Modal reserved for 3.2.1. Student.svg is an illustration. To use local Bootstrap, download compiled assets and change starter and preview references.
+Replace files in existing GitHub repository root. Bootstrap preview requires internet. Lecturer companion stays private.
