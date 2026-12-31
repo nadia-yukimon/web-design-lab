@@ -1,0 +1,7 @@
+// UI layer: keep existing phase identifiers for Firebase compatibility.
+const uxBaseTab=tab;
+let uxPhase='Learn', uxLesson=-1;
+function addReturn(){const c=document.querySelector('#content');if(labIndex!==1||!c||c.querySelector('.return-step'))return;const b=document.createElement('button');b.className='secondary return-step';b.textContent='← Return to Step '+(savedInstallStep+1)+' — '+steps[savedInstallStep][0];b.setAttribute('onclick',"tab('Follow Along')");c.prepend(b);}
+const uxRenderLab=renderLab;
+renderLab=function(i,e=0){uxRenderLab(i,e);if(i===1)addReturn();};
+tab=function(t){const i=lessons.indexOf(current),fromStep=uxLesson===i&&uxPhase==='Follow Along';uxBaseTab(t);uxPhase=t;uxLesson=i;const c=document.querySelector('#content');c.dataset.phase=t;document.querySelectorAll('#lesson nav button').forEach((b,j)=>{const active=['Learn','Explore','Follow Along','Practice','Check'][j]===t;b.classList.toggle('active-phase',active);b.setAttribute('aria-pressed',String(active));});if(i===1&&t==='Explore'){addReturn();if(savedInstallStep===4){const ed=document.querySelector('#editor');ed.value='<button class="btn btn-primary">Save</button>';document.querySelector('#jsOn').checked=false;document.querySelector('#runLab').click();}}if(t==='Learn'&&i===1){const b=document.createElement('button');b.textContent='Continue Step-by-Step →';b.setAttribute('onclick',"tab('Follow Along')");c.prepend(b);}};
